@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Real-time transformer for object detection and instance segmentation. DINOv2 backbone, SOTA on COCO (60.1 AP50:95). Apache 2.0. Works with Python ≥3.10.">
+        <meta name="description" content="Real-time transformer for object detection and instance segmentation. DINOv2 backbone, SOTA on COCO (60.1 AP50:95 with RF-DETR-2XL). Nano–Large detection and all segmentation models are Apache 2.0 and commercially usable. Works with Python ≥3.10.">
       
       
         <meta name="author" content="Roboflow">
@@ -64,6 +64,10 @@
     
   
   
+  
+  <meta name="robots" content="noindex, follow">
+  
+  
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5M220DKLMB"></script>
   <script>
@@ -79,7 +83,7 @@
   
   
   <meta property="og:title" content="RF-DETR instance segmentation fine-tuning on Roboflow Universe datasets - RF-DETR">
-  <meta property="og:description" content="Real-time transformer for object detection and instance segmentation. DINOv2 backbone, SOTA on COCO (60.1 AP50:95). Apache 2.0. Works with Python ≥3.10.">
+  <meta property="og:description" content="Real-time transformer for object detection and instance segmentation. DINOv2 backbone, SOTA on COCO (60.1 AP50:95 with RF-DETR-2XL). Nano–Large detection and all segmentation models are Apache 2.0 and commercially usable. Works with Python ≥3.10.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://rfdetr.roboflow.com/develop/cookbooks/fine-tune_segmentation/">
   <meta property="og:image" content="https://storage.googleapis.com/com-roboflow-marketing/rf-detr/rf_detr_1-4_latency_accuracy_object_detection.png">
@@ -90,21 +94,21 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@roboflow">
   <meta name="twitter:title" content="RF-DETR instance segmentation fine-tuning on Roboflow Universe datasets - RF-DETR">
-  <meta name="twitter:description" content="Real-time transformer for object detection and instance segmentation. DINOv2 backbone, SOTA on COCO (60.1 AP50:95). Apache 2.0. Works with Python ≥3.10.">
+  <meta name="twitter:description" content="Real-time transformer for object detection and instance segmentation. DINOv2 backbone, SOTA on COCO (60.1 AP50:95 with RF-DETR-2XL). Nano–Large detection and all segmentation models are Apache 2.0 and commercially usable. Works with Python ≥3.10.">
   <meta name="twitter:image" content="https://storage.googleapis.com/com-roboflow-marketing/rf-detr/rf_detr_1-4_latency_accuracy_object_detection.png">
 
   
   
   
   
-  <meta property="article:modified_time" content="2026-06-25T16:26:03">
+  <meta property="article:modified_time" content="2026-12-09T22:35:12">
   
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "RF-DETR instance segmentation fine-tuning on Roboflow Universe datasets",
-    "description": "Real-time transformer for object detection and instance segmentation. DINOv2 backbone, SOTA on COCO (60.1 AP50:95). Apache 2.0. Works with Python \u22653.10.",
+    "description": "Real-time transformer for object detection and instance segmentation. DINOv2 backbone, SOTA on COCO (60.1 AP50:95 with RF-DETR-2XL). Nano\u2013Large detection and all segmentation models are Apache 2.0 and commercially usable. Works with Python \u22653.10.",
     "url": "https://rfdetr.roboflow.com/develop/cookbooks/fine-tune_segmentation/",
     "isPartOf": {"@id": "https://rfdetr.roboflow.com/develop#website"},
     "about": {"@id": "https://rfdetr.roboflow.com/develop#software"},
@@ -112,7 +116,7 @@
     "inLanguage": "en",
     "keywords": "RF-DETR, rfdetr, object detection, instance segmentation, computer vision, Roboflow",
     "datePublished": "2025-03-01",
-    "dateModified": "2026-06-25T16:26:03",
+    "dateModified": "2026-12-09T22:35:12",
     "image": "https://storage.googleapis.com/com-roboflow-marketing/rf-detr/rf_detr_1-4_latency_accuracy_object_detection.png",
     "author": {"@type": "Organization", "name": "Roboflow", "url": "https://roboflow.com"},
     "publisher": {"@type": "Organization", "name": "Roboflow", "url": "https://roboflow.com"},
@@ -170,6 +174,14 @@
     </div>
     
       <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+          <aside class="md-banner md-banner--warning">
+            <div class="md-banner__inner md-grid md-typeset">
+              You are reading the in-development version of the documentation, built from the <code>develop</code> branch.<br>
+APIs described here may change or may never ship in a release, so use the <a href="https://rfdetr.roboflow.com/latest/"><strong>latest stable release</strong></a> instead.
+            </div>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("../.."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+          </aside>
         
       </div>
     
@@ -264,6 +276,8 @@
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
       
     </form>
     <div class="md-search__output">
@@ -438,11 +452,11 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../reference/rfdetr/" class="md-tabs__link">
+        <a href="../../learn/train/" class="md-tabs__link">
           
   
   
-  API Reference
+  Train
 
         </a>
       </li>
@@ -455,17 +469,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../../faq/" class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href="../../learn/inference/" class="md-tabs__link">
+          
   
-  FAQ
+  
+  Inference & Export
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -493,17 +508,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../../resources/" class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/rfdetr/" class="md-tabs__link">
+          
   
-  Resources
+  
+  API Reference
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -512,17 +528,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../../changelog/" class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href="../../faq/" class="md-tabs__link">
+          
   
-  Changelog
+  
+  Resources
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -742,6 +759,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../learn/pretrained/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pretrained Models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../getting-started/migration/" class="md-nav__link">
         
   
@@ -914,14 +959,98 @@
   
   
     <li class="md-nav__item">
-      <a href="../../learn/pretrained/" class="md-nav__link">
+      <a href="../../learn/run/latency/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Pretrained Models
+    Measuring Latency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/run/videos-and-streams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Videos and Streams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/tta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test-Time Augmentation
   
 
     
@@ -942,58 +1071,6 @@
   
 
               
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Train Model
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Train Model
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -1009,7 +1086,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
+    Train Model
   
 
     
@@ -1030,183 +1107,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../learn/train/dataset-formats/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Dataset Formats
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../learn/train/training-parameters/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Training Parameters
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../learn/train/advanced/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Advanced Training
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../learn/train/customization/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Custom Training API
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../learn/train/augmentations/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Augmentations
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../learn/train/loggers/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Training Loggers
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../learn/export/" class="md-nav__link">
+      <a href="../../exports/" class="md-nav__link">
         
   
   
@@ -1242,6 +1143,62 @@
     
   
     Deploy Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How It Works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brief History of CV
   
 
     
@@ -1320,7 +1277,7 @@
   <span class="md-ellipsis">
     
   
-    API Reference
+    Train
   
 
     
@@ -1333,6 +1290,859 @@
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Train
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/train/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Train Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/train/dataset-formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dataset Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/train/training-parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Training Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/train/augmentations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Augmentations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/train/loggers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Training Loggers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/train/advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced Training
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/train/customization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom Training API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inference & Export
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Inference & Export
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/tta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test-Time Augmentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exports/basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exports/advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced Export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export Formats
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Export Formats
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exports/onnx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ONNX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exports/tensorrt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TensorRT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exports/tflite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TFLite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exports/litert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LiteRT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exports/openvino/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenVINO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exports/executorch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ExecuTorch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exports/coreml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CoreML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exports/coreai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exports/blueprint/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exporter Blueprint
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1376,6 +2186,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../reference/inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -1390,10 +2228,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_2" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
             
   
   
@@ -1411,8 +2249,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1421,6 +2259,90 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/atto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RF-DETR Atto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/femto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RF-DETR Femto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/pico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RF-DETR Pico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -1618,10 +2540,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_4" >
         
           
-          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
             
   
   
@@ -1639,8 +2561,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1846,10 +2768,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_4" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_5" >
         
           
-          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
             
   
   
@@ -1867,8 +2789,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1934,10 +2856,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_5" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_6" >
         
           
-          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
             
   
   
@@ -1955,8 +2877,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2078,10 +3000,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_7" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
             
   
   
@@ -2099,8 +3021,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2159,6 +3081,58 @@
   
   
   
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Resources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../faq/" class="md-nav__link">
         
@@ -2179,36 +3153,10 @@
     </li>
   
 
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Cookbooks
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
+              
+            
+              
+                
   
   
   
@@ -2221,7 +3169,7 @@
   <span class="md-ellipsis">
     
   
-    Resources
+    Articles and Videos
   
 
     
@@ -2233,9 +3181,10 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
@@ -2257,6 +3206,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -3189,7 +4146,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="rf-detr-instance-segmentation-fine-tuning-on-roboflow-universe-datasets">RF-DETR instance segmentation fine-tuning on Roboflow Universe datasets<a class="anchor-link" href="#rf-detr-instance-segmentation-fine-tuning-on-roboflow-universe-datasets">¶</a></h1><p>Select one dataset with <code>DATASET_KEY</code>, then run the same fine-tuning, plotting, checkpoint loading, and inference cells.</p>
+<h1 id="rf-detr-instance-segmentation-fine-tuning-on-roboflow-universe-datasets">RF-DETR instance segmentation fine-tuning on Roboflow Universe datasets<a class="anchor-link" href="#rf-detr-instance-segmentation-fine-tuning-on-roboflow-universe-datasets">¶</a></h1><p><a href="https://colab.research.google.com/github/roboflow/rf-detr/blob/develop/docs/cookbooks/fine-tune_segmentation.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg"/></a></p>
+<p>Select one dataset with <code>DATASET_KEY</code>, then run the same fine-tuning, plotting, checkpoint loading, and inference cells.</p>
 <p>RF-DETR extends bounding-box detection with a sparse segmentation head that predicts per-object binary masks — useful
 for facade analysis, infrastructure damage inspection, vehicle part assessment, dental imaging, litter mapping, and
 any task where <em>what shape</em> matters as much as <em>what class</em>.</p>
@@ -3269,9 +4227,9 @@ cause is a stale in-memory import — restart the Python runtime once and re-run
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="err">!</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="s2">"rfdetr[train,visual]&gt;=1.8.2"</span> <span class="n">roboflow</span> <span class="n">pandas</span> <span class="n">seaborn</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">q</span> <span class="s2">"rfdetr[train,visual]==1.13.1"</span> <span class="n">roboflow</span> <span class="n">pandas</span> <span class="n">seaborn</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-1">!pip install -q "rfdetr[train,visual]&gt;=1.8.2" roboflow pandas seaborn</div>
+<div class="clipboard-copy-txt" id="cell-1">%pip install -q "rfdetr[train,visual]==1.13.1" roboflow pandas seaborn</div>
 </div>
 </div>
 </div>
@@ -3316,7 +4274,9 @@ cause is a stale in-memory import — restart the Python runtime once and re-run
 <span class="kn">from</span><span class="w"> </span><span class="nn">rfdetr</span><span class="w"> </span><span class="kn">import</span> <span class="n">RFDETRSegSmall</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rfdetr.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">SegmentationTrainConfig</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rfdetr.training</span><span class="w"> </span><span class="kn">import</span> <span class="n">RFDETRDataModule</span><span class="p">,</span> <span class="n">RFDETRModelModule</span><span class="p">,</span> <span class="n">build_trainer</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">rfdetr.training.callbacks.best_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">BestModelCallback</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rfdetr.training.callbacks.best_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">_save_final_checkpoint</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rfdetr.utilities.exif</span><span class="w"> </span><span class="kn">import</span> <span class="n">exif_orientation</span><span class="p">,</span> <span class="n">upright_image</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rfdetr.utilities.files</span><span class="w"> </span><span class="kn">import</span> <span class="n">_find_images</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rfdetr.utilities.reproducibility</span><span class="w"> </span><span class="kn">import</span> <span class="n">seed_all</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rfdetr.visualize.training</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_loss_metrics</span><span class="p">,</span> <span class="n">plot_map_metrics</span>
 </pre></div>
@@ -3340,7 +4300,9 @@ from roboflow import Roboflow
 from rfdetr import RFDETRSegSmall
 from rfdetr.config import SegmentationTrainConfig
 from rfdetr.training import RFDETRDataModule, RFDETRModelModule, build_trainer
-from rfdetr.training.callbacks.best_model import BestModelCallback
+from rfdetr.training.callbacks.best_model import _save_final_checkpoint
+from rfdetr.utilities.exif import exif_orientation, upright_image
+from rfdetr.utilities.files import _find_images
 from rfdetr.utilities.reproducibility import seed_all
 from rfdetr.visualize.training import plot_loss_metrics, plot_map_metrics</div>
 </div>
@@ -3564,9 +4526,7 @@ print(f"resolution={RESOLUTION}")</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="notebook-display">Notebook display<a class="anchor-link" href="#notebook-display">¶</a></h2><p>This helper registers the <code>%matplotlib inline</code> magic so figures render directly beneath each cell when you run the
-notebook in Jupyter or Google Colab. If you are running this file as a plain Python script the function detects the
-absence of an IPython kernel and exits silently, so it is always safe to call.</p>
+<h2 id="notebook-display">Notebook display<a class="anchor-link" href="#notebook-display">¶</a></h2><p>The <code>%matplotlib inline</code> magic renders figures directly beneath each cell in Jupyter or Google Colab, and <code>InlineBackend.close_figures</code> closes each figure after its cell, so a long fine-tuning run does not keep every plot open until the kernel stops.</p>
 </div>
 </div>
 </div>
@@ -3589,31 +4549,11 @@ absence of an IPython kernel and exits silently, so it is always safe to call.</
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">_enable_notebook_inline_matplotlib</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Enable inline matplotlib figures when running in IPython."""</span>
-    <span class="n">get_ipython_func</span> <span class="o">=</span> <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"get_ipython"</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="n">get_ipython_func</span><span class="p">):</span>
-        <span class="k">return</span>
-    <span class="n">ipython</span> <span class="o">=</span> <span class="n">get_ipython_func</span><span class="p">()</span>
-    <span class="k">if</span> <span class="n">ipython</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">ipython</span><span class="o">.</span><span class="n">run_line_magic</span><span class="p">(</span><span class="s2">"matplotlib"</span><span class="p">,</span> <span class="s2">"inline"</span><span class="p">)</span>
-        <span class="n">ipython</span><span class="o">.</span><span class="n">run_line_magic</span><span class="p">(</span><span class="s2">"config"</span><span class="p">,</span> <span class="s2">"InlineBackend.close_figures = True"</span><span class="p">)</span>
-
-
-<span class="n">_enable_notebook_inline_matplotlib</span><span class="p">()</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="o">%</span><span class="n">matplotlib</span> <span class="n">inline</span>
+<span class="o">%</span><span class="n">config</span> <span class="n">InlineBackend</span><span class="o">.</span><span class="n">close_figures</span> <span class="o">=</span> <span class="kc">True</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-4">def _enable_notebook_inline_matplotlib() -&gt; None:
-    """Enable inline matplotlib figures when running in IPython."""
-    get_ipython_func = globals().get("get_ipython")
-    if not callable(get_ipython_func):
-        return
-    ipython = get_ipython_func()
-    if ipython is not None:
-        ipython.run_line_magic("matplotlib", "inline")
-        ipython.run_line_magic("config", "InlineBackend.close_figures = True")
-
-
-_enable_notebook_inline_matplotlib()</div>
+<div class="clipboard-copy-txt" id="cell-4">%matplotlib inline
+%config InlineBackend.close_figures = True</div>
 </div>
 </div>
 </div>
@@ -3727,7 +4667,9 @@ print(f"dataset_dir={DATASET_DIR}")</div>
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="2-infer-class-names">2 - Infer class names<a class="anchor-link" href="#2-infer-class-names">¶</a></h2><p>Read the class names directly from the COCO annotation file.  RF-DETR uses 0-based class indices internally; the
 <code>class_names</code> list maps each index to a human-readable label so the inference visualisation shows category names
-rather than numbers.  If your dataset has a single category the list will have one element — that is expected.</p>
+rather than numbers.  If your dataset has a single category the list will have one element — that is expected.
+Roboflow exports also list a top-level category that has no annotations. RF-DETR leaves it out of its classes,
+so <code>filter_parent_categories</code> leaves it out here too.</p>
 </div>
 </div>
 </div>
@@ -3750,19 +4692,31 @@ rather than numbers.  If your dataset has a single category the list will have o
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="k">with</span> <span class="n">TRAIN_ANNOTATIONS</span><span class="o">.</span><span class="n">open</span><span class="p">()</span> <span class="k">as</span> <span class="n">_f</span><span class="p">:</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rfdetr.datasets.coco</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotated_category_ids</span><span class="p">,</span> <span class="n">filter_parent_categories</span>
+
+<span class="k">with</span> <span class="n">TRAIN_ANNOTATIONS</span><span class="o">.</span><span class="n">open</span><span class="p">()</span> <span class="k">as</span> <span class="n">_f</span><span class="p">:</span>
     <span class="n">_coco</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">_f</span><span class="p">)</span>
 
-<span class="n">CLASS_NAMES</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">cat</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="k">for</span> <span class="n">cat</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">_coco</span><span class="p">[</span><span class="s2">"categories"</span><span class="p">],</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">c</span><span class="p">[</span><span class="s2">"id"</span><span class="p">])]</span>
+<span class="c1"># Roboflow exports also list their top-level category (e.g. "animals" over "cat" and "dog"). It has no</span>
+<span class="c1"># annotations and RF-DETR leaves it out of the model's classes, so leave it out here too.</span>
+<span class="n">CLASS_NAMES</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">cat</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="k">for</span> <span class="n">cat</span> <span class="ow">in</span> <span class="n">filter_parent_categories</span><span class="p">(</span><span class="n">_coco</span><span class="p">[</span><span class="s2">"categories"</span><span class="p">],</span> <span class="n">annotated_category_ids</span><span class="p">(</span><span class="n">_coco</span><span class="p">))</span>
+<span class="p">]</span>
 <span class="n">NUM_CLASSES</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">CLASS_NAMES</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"class_names=</span><span class="si">{</span><span class="n">CLASS_NAMES</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"num_classes=</span><span class="si">{</span><span class="n">NUM_CLASSES</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-6">with TRAIN_ANNOTATIONS.open() as _f:
+<div class="clipboard-copy-txt" id="cell-6">from rfdetr.datasets.coco import annotated_category_ids, filter_parent_categories
+
+with TRAIN_ANNOTATIONS.open() as _f:
     _coco = json.load(_f)
 
-CLASS_NAMES: list[str] = [cat["name"] for cat in sorted(_coco["categories"], key=lambda c: c["id"])]
+# Roboflow exports also list their top-level category (e.g. "animals" over "cat" and "dog"). It has no
+# annotations and RF-DETR leaves it out of the model's classes, so leave it out here too.
+CLASS_NAMES: list[str] = [
+    cat["name"] for cat in filter_parent_categories(_coco["categories"], annotated_category_ids(_coco))
+]
 NUM_CLASSES = len(CLASS_NAMES)
 
 print(f"class_names={CLASS_NAMES}")
@@ -3782,73 +4736,6 @@ print(f"num_classes={NUM_CLASSES}")</div>
 <p><code>_save_final_checkpoint</code> writes a self-contained <code>.pth</code> file that bundles model weights with the full training and
 model config. This is separate from the PTL checkpoint because it can be loaded with a single <code>from_checkpoint</code> call
 on any machine, without reconstructing the original config.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ed36df66">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="CodeMirror cm-s-jupyter">
-<div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-7">
-<div>
-<span class="notice" hidden="">Copied!</span>
-<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
-<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
-<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
-</svg>
-</div>
-</clipboard-copy>
-</div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">_save_final_checkpoint</span><span class="p">(</span>
-    <span class="n">module</span><span class="p">:</span> <span class="n">RFDETRModelModule</span><span class="p">,</span>
-    <span class="n">trainer</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
-    <span class="n">train_config</span><span class="p">:</span> <span class="n">SegmentationTrainConfig</span><span class="p">,</span>
-    <span class="n">model_config</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
-    <span class="n">output_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Save a final RF-DETR .pth checkpoint that can be loaded with ``from_checkpoint``."""</span>
-    <span class="n">raw_model</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="s2">"_orig_mod"</span><span class="p">,</span> <span class="n">module</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
-    <span class="n">output_path</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">torch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span>
-        <span class="n">BestModelCallback</span><span class="o">.</span><span class="n">_build_checkpoint_payload</span><span class="p">(</span>
-            <span class="n">raw_model</span><span class="o">.</span><span class="n">state_dict</span><span class="p">(),</span>
-            <span class="n">train_config</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(),</span>
-            <span class="n">trainer</span><span class="p">,</span>
-            <span class="n">model_name</span><span class="o">=</span><span class="s2">"RFDETRSegSmall"</span><span class="p">,</span>
-            <span class="n">model_config_dict</span><span class="o">=</span><span class="n">model_config</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(),</span>
-        <span class="p">),</span>
-        <span class="n">output_path</span><span class="p">,</span>
-    <span class="p">)</span>
-    <span class="k">return</span> <span class="n">output_path</span>
-</pre></div>
-<div class="clipboard-copy-txt" id="cell-7">def _save_final_checkpoint(
-    module: RFDETRModelModule,
-    trainer: Any,
-    train_config: SegmentationTrainConfig,
-    model_config: Any,
-    output_path: Path,
-) -&gt; Path:
-    """Save a final RF-DETR .pth checkpoint that can be loaded with ``from_checkpoint``."""
-    raw_model: Any = getattr(module.model, "_orig_mod", module.model)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    torch.save(
-        BestModelCallback._build_checkpoint_payload(
-            raw_model.state_dict(),
-            train_config.model_dump(),
-            trainer,
-            model_name="RFDETRSegSmall",
-            model_config_dict=model_config.model_dump(),
-        ),
-        output_path,
-    )
-    return output_path</div>
-</div>
-</div>
 </div>
 </div>
 </div>
@@ -3874,7 +4761,7 @@ Masks are drawn with <code>sv.MaskAnnotator</code> (translucent colour fill) and
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-8">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-7">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -3924,7 +4811,7 @@ Masks are drawn with <code>sv.MaskAnnotator</code> (translucent colour fill) and
     <span class="n">figure</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">figure</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-8">def _segmentation_grid_figure(
+<div class="clipboard-copy-txt" id="cell-7">def _segmentation_grid_figure(
     items: list[tuple[str, np.ndarray, sv.Detections]],
     columns: int,
     class_names: list[str],
@@ -3996,7 +4883,7 @@ checkpoint, giving you a lightweight experiment log that travels with the model 
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-9">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-8">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -4029,7 +4916,6 @@ checkpoint, giving you a lightweight experiment log that travels with the model 
     <span class="n">compute_val_loss</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">multi_scale</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="n">expanded_scales</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-    <span class="n">do_random_resize_via_padding</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="n">tensorboard</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="n">wandb</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="n">mlflow</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
@@ -4051,7 +4937,7 @@ checkpoint, giving you a lightweight experiment log that travels with the model 
 <span class="n">model</span> <span class="o">=</span> <span class="n">RFDETRModelModule</span><span class="p">(</span><span class="n">variant</span><span class="o">.</span><span class="n">model_config</span><span class="p">,</span> <span class="n">train_config</span><span class="p">)</span>
 <span class="n">trainer</span> <span class="o">=</span> <span class="n">build_trainer</span><span class="p">(</span><span class="n">train_config</span><span class="p">,</span> <span class="n">variant</span><span class="o">.</span><span class="n">model_config</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-9">seed_all(SEED)
+<div class="clipboard-copy-txt" id="cell-8">seed_all(SEED)
 variant = RFDETRSegSmall(  # type: ignore[no-untyped-call]
     num_classes=NUM_CLASSES,
     resolution=RESOLUTION,
@@ -4074,7 +4960,6 @@ train_config = SegmentationTrainConfig(
     compute_val_loss=True,
     multi_scale=False,
     expanded_scales=False,
-    do_random_resize_via_padding=False,
     tensorboard=False,
     wandb=False,
     mlflow=False,
@@ -4123,7 +5008,7 @@ boundary. Catching label noise here costs a few seconds; catching it after 50 ep
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-10">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-9">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -4142,7 +5027,7 @@ boundary. Catching label noise here costs a few seconds; catching it after 50 ep
 <span class="n">display</span><span class="p">(</span><span class="n">sample_figure</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">sample_figure</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-10">sample_figure = datamodule._show_samples(
+<div class="clipboard-copy-txt" id="cell-9">sample_figure = datamodule._show_samples(
     SAMPLE_PREVIEW_COUNT,
     split="train",
     columns=SAMPLE_PREVIEW_COLUMNS,
@@ -4180,7 +5065,7 @@ consumer GPU (RTX 3090 or similar) 50 epochs on the crack dataset takes roughly 
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-11">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-10">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -4190,10 +5075,20 @@ consumer GPU (RTX 3090 or similar) 50 epochs on the crack dataset takes roughly 
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="n">trainer</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">datamodule</span><span class="o">=</span><span class="n">datamodule</span><span class="p">,</span> <span class="n">ckpt_path</span><span class="o">=</span><span class="n">train_config</span><span class="o">.</span><span class="n">resume</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">)</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># BestModelCallback writes checkpoint_best_total.pth only when fit finishes, so remove one left by an earlier run,</span>
+<span class="c1"># unless this run resumes from it.</span>
+<span class="n">best_total_path</span> <span class="o">=</span> <span class="n">OUTPUT_DIR</span> <span class="o">/</span> <span class="s2">"checkpoint_best_total.pth"</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">train_config</span><span class="o">.</span><span class="n">resume</span> <span class="ow">or</span> <span class="n">Path</span><span class="p">(</span><span class="n">train_config</span><span class="o">.</span><span class="n">resume</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span> <span class="o">!=</span> <span class="n">best_total_path</span><span class="o">.</span><span class="n">resolve</span><span class="p">():</span>
+    <span class="n">best_total_path</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">missing_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">trainer</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">datamodule</span><span class="o">=</span><span class="n">datamodule</span><span class="p">,</span> <span class="n">ckpt_path</span><span class="o">=</span><span class="n">train_config</span><span class="o">.</span><span class="n">resume</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"output_dir=</span><span class="si">{</span><span class="n">OUTPUT_DIR</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-11">trainer.fit(model, datamodule=datamodule, ckpt_path=train_config.resume or None)
+<div class="clipboard-copy-txt" id="cell-10"># BestModelCallback writes checkpoint_best_total.pth only when fit finishes, so remove one left by an earlier run,
+# unless this run resumes from it.
+best_total_path = OUTPUT_DIR / "checkpoint_best_total.pth"
+if not train_config.resume or Path(train_config.resume).resolve() != best_total_path.resolve():
+    best_total_path.unlink(missing_ok=True)
+trainer.fit(model, datamodule=datamodule, ckpt_path=train_config.resume or None)
 print(f"output_dir={OUTPUT_DIR}")</div>
 </div>
 </div>
@@ -4225,7 +5120,7 @@ version number printed in section 1.</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-12">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-11">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -4235,10 +5130,14 @@ version number printed in section 1.</p>
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="n">final_checkpoint</span> <span class="o">=</span> <span class="n">_save_final_checkpoint</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">trainer</span><span class="p">,</span> <span class="n">train_config</span><span class="p">,</span> <span class="n">variant</span><span class="o">.</span><span class="n">model_config</span><span class="p">,</span> <span class="n">FINAL_CHECKPOINT_PATH</span><span class="p">)</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="n">final_checkpoint</span> <span class="o">=</span> <span class="n">_save_final_checkpoint</span><span class="p">(</span>
+    <span class="n">model</span><span class="p">,</span> <span class="n">trainer</span><span class="p">,</span> <span class="n">train_config</span><span class="p">,</span> <span class="n">variant</span><span class="o">.</span><span class="n">model_config</span><span class="p">,</span> <span class="n">FINAL_CHECKPOINT_PATH</span><span class="p">,</span> <span class="s2">"RFDETRSegSmall"</span>
+<span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"saved_checkpoint=</span><span class="si">{</span><span class="n">final_checkpoint</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-12">final_checkpoint = _save_final_checkpoint(model, trainer, train_config, variant.model_config, FINAL_CHECKPOINT_PATH)
+<div class="clipboard-copy-txt" id="cell-11">final_checkpoint = _save_final_checkpoint(
+    model, trainer, train_config, variant.model_config, FINAL_CHECKPOINT_PATH, "RFDETRSegSmall"
+)
 print(f"saved_checkpoint={final_checkpoint}")</div>
 </div>
 </div>
@@ -4252,14 +5151,8 @@ print(f"saved_checkpoint={final_checkpoint}")</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="7-validate-metrics">7 - Validate metrics<a class="anchor-link" href="#7-validate-metrics">¶</a></h2><p>This cell runs a clean post-training validation with no augmentation, using the best checkpoint loaded from
-<code>checkpoint_best_total.pth</code> written by <code>BestModelCallback</code>, and serialises results to JSON. Two metrics are most
-important to inspect. <code>bbox/map</code> is the standard COCO bounding-box mAP at IoU 0.50:0.95. <code>segm/map</code> (when logged)
-is the mask mAP — it measures how precisely the predicted binary masks overlap with the annotated polygons. A model
-can have high <code>bbox/map</code> but low <code>segm/map</code> if the detector locates objects well but the mask boundaries are coarse;
-this usually improves with more training epochs or by increasing <code>resolution</code>.</p>
-<p><strong>Note:</strong> <code>checkpoint_best_total.pth</code> is written after the first completed validation epoch. If training was
-interrupted before any epoch finished, this file will not exist and the cell below will raise <code>FileNotFoundError</code>.</p>
+<h2 id="7-validate-metrics">7 - Validate metrics<a class="anchor-link" href="#7-validate-metrics">¶</a></h2><p>This cell scores the best checkpoint after training: it loads <code>checkpoint_best_total.pth</code>, written by <code>BestModelCallback</code>, validates it on the <code>valid</code> split and serialises the results to JSON. Two metrics are most important to inspect. <code>bbox/map</code> is the standard COCO bounding-box mAP at IoU 0.50:0.95. <code>segm/map</code> (when logged) is the mask mAP — it measures how precisely the predicted binary masks overlap with the annotated polygons. A model can have high <code>bbox/map</code> but low <code>segm/map</code> if the detector locates objects well but the mask boundaries are coarse; this usually improves with more training epochs or by increasing <code>resolution</code>.</p>
+<p><strong>Note:</strong> <code>BestModelCallback</code> writes <code>checkpoint_best_total.pth</code> when <code>trainer.fit</code> finishes and loads those weights into <code>model</code>. If <code>trainer.fit</code> raised an error or was interrupted, the file does not exist and the cell below raises <code>FileNotFoundError</code>. With <code>use_ema=False</code>, as here, the file is a copy of the best checkpoint saved during training, and it is missing as well when no epoch saved one. With <code>use_ema=True</code> and the default <code>eval_base_model=False</code>, a finished <code>trainer.fit</code> always writes it: if the EMA score never rose above zero, the final EMA weights become the best checkpoint. The fine-tune cell removes a file left by an earlier run, so an old checkpoint is not scored by mistake, but it keeps the file when <code>train_config.resume</code> points to it: if that resumed run fails, the cell below scores the checkpoint it resumed from. With <code>use_ema=True</code> and the default <code>eval_base_model=False</code>, <code>trainer.validate</code> scores the trainer's moving-average copy of the final weights, not the weights loaded into <code>model.model</code>, so the result is not the score of this checkpoint; with <code>eval_base_model=True</code>, its primary metrics score the loaded weights.</p>
 </div>
 </div>
 </div>
@@ -4272,7 +5165,7 @@ interrupted before any epoch finished, this file will not exist and the cell bel
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-13">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-12">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -4282,10 +5175,8 @@ interrupted before any epoch finished, this file will not exist and the cell bel
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># checkpoint_best_total.pth stores plain model weights under key "model", not a full</span>
-<span class="c1"># PTL checkpoint.  Passing it as ckpt_path to trainer.validate() triggers a KeyError</span>
-<span class="c1"># on "validate_loop" because PTL tries to restore loop state that isn't present.</span>
-<span class="c1"># Load the weights directly and run validate without ckpt_path instead.</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># BestModelCallback wrote checkpoint_best_total.pth when trainer.fit finished and loaded it into `model`.</span>
+<span class="c1"># Loading it again makes those weights explicit and fails here if fit wrote no file (see the note above).</span>
 <span class="n">_ckpt</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">OUTPUT_DIR</span> <span class="o">/</span> <span class="s2">"checkpoint_best_total.pth"</span><span class="p">,</span> <span class="n">map_location</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span> <span class="n">weights_only</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">model</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">load_state_dict</span><span class="p">(</span><span class="n">_ckpt</span><span class="p">[</span><span class="s2">"model"</span><span class="p">],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">del</span> <span class="n">_ckpt</span>
@@ -4295,10 +5186,8 @@ interrupted before any epoch finished, this file will not exist and the cell bel
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"validation_metrics=</span><span class="si">{</span><span class="n">validation_metrics</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"validation_metrics_json=</span><span class="si">{</span><span class="n">VALIDATION_METRICS_JSON</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-13"># checkpoint_best_total.pth stores plain model weights under key "model", not a full
-# PTL checkpoint.  Passing it as ckpt_path to trainer.validate() triggers a KeyError
-# on "validate_loop" because PTL tries to restore loop state that isn't present.
-# Load the weights directly and run validate without ckpt_path instead.
+<div class="clipboard-copy-txt" id="cell-12"># BestModelCallback wrote checkpoint_best_total.pth when trainer.fit finished and loaded it into `model`.
+# Loading it again makes those weights explicit and fails here if fit wrote no file (see the note above).
 _ckpt = torch.load(OUTPUT_DIR / "checkpoint_best_total.pth", map_location="cpu", weights_only=False)
 model.model.load_state_dict(_ckpt["model"], strict=True)
 del _ckpt
@@ -4338,7 +5227,7 @@ more meaningful portion of the curve gets compressed into a flat line.</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-14">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-13">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -4353,7 +5242,7 @@ more meaningful portion of the curve gets compressed into a flat line.</p>
 <span class="n">display</span><span class="p">(</span><span class="n">loss_figure</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">loss_figure</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-14">print(f"metrics_csv={METRICS_CSV}")
+<div class="clipboard-copy-txt" id="cell-13">print(f"metrics_csv={METRICS_CSV}")
 loss_figure = plot_loss_metrics(str(METRICS_CSV), loss_log_scale=PLOT_LOSS_LOG_SCALE)
 display(loss_figure)
 plt.close(loss_figure)</div>
@@ -4371,7 +5260,7 @@ plt.close(loss_figure)</div>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-15">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-14">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -4385,7 +5274,7 @@ plt.close(loss_figure)</div>
 <span class="n">display</span><span class="p">(</span><span class="n">map_figure</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">map_figure</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-15">map_figure = plot_map_metrics(str(METRICS_CSV))
+<div class="clipboard-copy-txt" id="cell-14">map_figure = plot_map_metrics(str(METRICS_CSV))
 display(map_figure)
 plt.close(map_figure)</div>
 </div>
@@ -4416,7 +5305,7 @@ immediately — the class names and architecture are all embedded alongside the 
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-16">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-15">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -4427,8 +5316,10 @@ immediately — the class names and architecture are all embedded alongside the 
 </clipboard-copy>
 </div>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="n">loaded_model</span> <span class="o">=</span> <span class="n">RFDETRSegSmall</span><span class="o">.</span><span class="n">from_checkpoint</span><span class="p">(</span><span class="n">FINAL_CHECKPOINT_PATH</span><span class="p">)</span>
+<span class="n">predictor</span> <span class="o">=</span> <span class="n">loaded_model</span><span class="o">.</span><span class="n">inference</span><span class="p">(</span><span class="nb">compile</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-16">loaded_model = RFDETRSegSmall.from_checkpoint(FINAL_CHECKPOINT_PATH)</div>
+<div class="clipboard-copy-txt" id="cell-15">loaded_model = RFDETRSegSmall.from_checkpoint(FINAL_CHECKPOINT_PATH)
+predictor = loaded_model.inference(compile=False)</div>
 </div>
 </div>
 </div>
@@ -4458,7 +5349,7 @@ inference on custom images.</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-17">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-16">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -4471,37 +5362,25 @@ inference on custom images.</p>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="n">_IMAGE_EXTS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">".jpg"</span><span class="p">,</span> <span class="s2">".jpeg"</span><span class="p">,</span> <span class="s2">".png"</span><span class="p">}</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_find_images</span><span class="p">(</span><span class="n">directory</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]:</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">directory</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
-        <span class="k">return</span> <span class="p">[]</span>
-    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">directory</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"**/*"</span><span class="p">)</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">_IMAGE_EXTS</span><span class="p">)</span>
-
-
-<span class="n">validation_image_paths</span> <span class="o">=</span> <span class="n">_find_images</span><span class="p">(</span><span class="n">DATASET_DIR</span> <span class="o">/</span> <span class="s2">"test"</span><span class="p">)</span>
+<span class="n">validation_image_paths</span> <span class="o">=</span> <span class="n">_find_images</span><span class="p">(</span><span class="n">DATASET_DIR</span> <span class="o">/</span> <span class="s2">"test"</span><span class="p">,</span> <span class="n">_IMAGE_EXTS</span><span class="p">)</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="n">validation_image_paths</span><span class="p">:</span>
-    <span class="n">validation_image_paths</span> <span class="o">=</span> <span class="n">_find_images</span><span class="p">(</span><span class="n">DATASET_DIR</span> <span class="o">/</span> <span class="s2">"valid"</span><span class="p">)</span>
+    <span class="n">validation_image_paths</span> <span class="o">=</span> <span class="n">_find_images</span><span class="p">(</span><span class="n">DATASET_DIR</span> <span class="o">/</span> <span class="s2">"valid"</span><span class="p">,</span> <span class="n">_IMAGE_EXTS</span><span class="p">)</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="n">validation_image_paths</span><span class="p">:</span>
-    <span class="n">validation_image_paths</span> <span class="o">=</span> <span class="n">_find_images</span><span class="p">(</span><span class="n">DATASET_DIR</span> <span class="o">/</span> <span class="s2">"train"</span><span class="p">)</span>
+    <span class="n">validation_image_paths</span> <span class="o">=</span> <span class="n">_find_images</span><span class="p">(</span><span class="n">DATASET_DIR</span> <span class="o">/</span> <span class="s2">"train"</span><span class="p">,</span> <span class="n">_IMAGE_EXTS</span><span class="p">)</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="n">validation_image_paths</span><span class="p">:</span>
     <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No images (</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">_IMAGE_EXTS</span><span class="p">))</span><span class="si">}</span><span class="s2">) found under </span><span class="si">{</span><span class="n">DATASET_DIR</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="n">inference_image_paths</span> <span class="o">=</span> <span class="n">validation_image_paths</span><span class="p">[:</span><span class="n">INFERENCE_COUNT</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"inference_images=</span><span class="si">{</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">inference_image_paths</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-17">_IMAGE_EXTS = {".jpg", ".jpeg", ".png"}
+<div class="clipboard-copy-txt" id="cell-16">_IMAGE_EXTS = {".jpg", ".jpeg", ".png"}
 
 
-def _find_images(directory: Path) -&gt; list[Path]:
-    if not directory.is_dir():
-        return []
-    return sorted(p for p in directory.glob("**/*") if p.is_file() and p.suffix.lower() in _IMAGE_EXTS)
-
-
-validation_image_paths = _find_images(DATASET_DIR / "test")
+validation_image_paths = _find_images(DATASET_DIR / "test", _IMAGE_EXTS)
 if not validation_image_paths:
-    validation_image_paths = _find_images(DATASET_DIR / "valid")
+    validation_image_paths = _find_images(DATASET_DIR / "valid", _IMAGE_EXTS)
 if not validation_image_paths:
-    validation_image_paths = _find_images(DATASET_DIR / "train")
+    validation_image_paths = _find_images(DATASET_DIR / "train", _IMAGE_EXTS)
 if not validation_image_paths:
     raise FileNotFoundError(f"No images ({', '.join(sorted(_IMAGE_EXTS))}) found under {DATASET_DIR}")
 
@@ -4537,7 +5416,7 @@ resolution gives the segmentation head more spatial detail to work with.</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-18">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-17">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -4550,10 +5429,11 @@ resolution gives the segmentation head more spatial detail to work with.</p>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="n">inference_grid_items</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">sv</span><span class="o">.</span><span class="n">Detections</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">image_path</span> <span class="ow">in</span> <span class="n">inference_image_paths</span><span class="p">:</span>
     <span class="k">with</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">image_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">image</span><span class="p">:</span>
-        <span class="n">image_rgb</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">"RGB"</span><span class="p">)</span>
-    <span class="n">detections</span> <span class="o">=</span> <span class="n">loaded_model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">image_rgb</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="n">INFERENCE_THRESHOLD</span><span class="p">)</span>
+        <span class="c1"># Turn a tagged photo upright, as training read it; predict() keeps a PIL image's pixel order as given.</span>
+        <span class="n">image_rgb</span> <span class="o">=</span> <span class="n">upright_image</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">exif_orientation</span><span class="p">(</span><span class="n">image</span><span class="p">))</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">"RGB"</span><span class="p">)</span>
+    <span class="n">detections</span> <span class="o">=</span> <span class="n">predictor</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">image_rgb</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="n">INFERENCE_THRESHOLD</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">detections</span><span class="p">,</span> <span class="n">sv</span><span class="o">.</span><span class="n">Detections</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Expected RFDETRSegSmall.predict() to return sv.Detections, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">detections</span><span class="p">)</span><span class="si">!r}</span><span class="s2">."</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Expected predictor.predict() to return sv.Detections, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">detections</span><span class="p">)</span><span class="si">!r}</span><span class="s2">."</span><span class="p">)</span>
     <span class="n">inference_grid_items</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">image_path</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">image_rgb</span><span class="p">),</span> <span class="n">detections</span><span class="p">))</span>
 
 <span class="k">if</span> <span class="n">inference_grid_items</span><span class="p">:</span>
@@ -4561,13 +5441,14 @@ resolution gives the segmentation head more spatial detail to work with.</p>
     <span class="n">display</span><span class="p">(</span><span class="n">figure</span><span class="p">)</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">figure</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-18">inference_grid_items: list[tuple[str, np.ndarray, sv.Detections]] = []
+<div class="clipboard-copy-txt" id="cell-17">inference_grid_items: list[tuple[str, np.ndarray, sv.Detections]] = []
 for image_path in inference_image_paths:
     with Image.open(image_path) as image:
-        image_rgb = image.convert("RGB")
-    detections = loaded_model.predict(image_rgb, threshold=INFERENCE_THRESHOLD)
+        # Turn a tagged photo upright, as training read it; predict() keeps a PIL image's pixel order as given.
+        image_rgb = upright_image(image, exif_orientation(image)).convert("RGB")
+    detections = predictor.predict(image_rgb, threshold=INFERENCE_THRESHOLD)
     if not isinstance(detections, sv.Detections):
-        raise RuntimeError(f"Expected RFDETRSegSmall.predict() to return sv.Detections, got {type(detections)!r}.")
+        raise RuntimeError(f"Expected predictor.predict() to return sv.Detections, got {type(detections)!r}.")
     inference_grid_items.append((image_path.name, np.array(image_rgb), detections))
 
 if inference_grid_items:
@@ -4602,7 +5483,7 @@ add more negative examples to your training set.</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-19">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-18">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -4631,7 +5512,7 @@ add more negative examples to your training set.</p>
 <span class="n">summary_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">summary_rows</span><span class="p">)</span>
 <span class="n">display</span><span class="p">(</span><span class="n">summary_df</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-19">summary_rows = []
+<div class="clipboard-copy-txt" id="cell-18">summary_rows = []
 for image_path, (_, _, detections) in zip(inference_image_paths, inference_grid_items):
     num_det = len(detections)
     has_masks = detections.mask is not None and detections.mask.shape[0] &gt; 0
@@ -4682,7 +5563,7 @@ display(summary_df)</div>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_datetime" title="June 25, 2026 16:26:03 UTC">2026-06-25 16:26:03</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_datetime" title="December 9, 2026 22:35:12 UTC">2026-12-09 22:35:12</span>
   </span>
 
     
@@ -4787,10 +5668,12 @@ display(summary_df)</div>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.tabs.link", "content.code.copy", "navigation.expand", "navigation.tabs", "content.code.annotate", "navigation.tracking", "content.tooltips", "navigation.tabs.sticky"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.tabs.link", "content.code.copy", "navigation.expand", "navigation.tabs", "content.code.annotate", "navigation.tracking", "content.tooltips", "navigation.tabs.sticky", "search.suggest", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/version-banner.js"></script>
       
     
   </body>
